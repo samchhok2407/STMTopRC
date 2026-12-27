@@ -96,7 +96,7 @@ difference from it; a case passes when all checks hold and `BaselineRelDiffJ`
 is at most 1e-6. These are release-regression baselines, distinct from the
 published values of the source papers that the manuscript compares with.
 
-`run_all_verification` also draws manuscript Fig. 6 (`convergence_history.png` and
+`run_all_verification` also draws manuscript Fig. 7 (`convergence_history.png` and
 `.fig`) from the shared-budget panel it has just run; `tests/convergence_history.m`
 redraws it alone from the saved result.
 
@@ -115,6 +115,14 @@ sensitivity check, the six symmetry-detection cases, the robustness checks
 same design, one-material tie restrictions are refused, averaged and
 unaveraged symmetric designs agree, out-of-range settings and snapped loads
 are reported), a small optimizer regression and input-error checks.
+
+The sixth regression test, `selftest_restrictions`, checks the tie-region case
+(Scenario 3, y <= H/2) and the tie-angle case (Scenario 4, 0 and 90 deg): every
+bar with nonzero tie area must satisfy the restriction, and Z/(PH) must agree
+with the full-precision release baseline within 1e-6. `run_all_verification`
+runs it on the cases it has just solved; called without arguments, it solves
+both cases itself. `examples/example_tie_restriction.m` shows how to set a
+restriction and read the resulting load path and layout.
 
 ## Documentation
 

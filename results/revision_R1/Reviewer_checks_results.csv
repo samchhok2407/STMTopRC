@@ -1,0 +1,97 @@
+Task,Comment,Case,Check,Value,Limit,Status
+Validation,"all","eleven cases","Largest relative J difference from v1.0.0",0,"<= 1e-6",passed
+Validation,"all","eight cases with Z","Largest relative Z difference from v1.0.0",0,"<= 1e-6",passed
+Validation,"all","eleven cases","Largest relative volume difference from v1.0.0",0,"<= 1e-6",passed
+Validation,"all","eleven cases","Iteration, active and displayed counts equal v1.0.0",1,"= 1",passed
+Validation,"all","eleven cases","Cases converged and in equilibrium",11,"= 11",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Restriction excludes some candidate bars",1426,"> 0",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Design has active ties",24,"> 0",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Active ties violating the restriction",0,"= 0",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Largest forbidden tie-area entry",0,"= 0",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Solver mask differs from reconstruction",0,"= 0",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Strut material restricted on some bar",0,"= 0",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Z/(PH) relative to release baseline",0,"<= 1e-6",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Z/(PH) recomputed from forces, abs. diff.",0,"<= 1e-10",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Final area change / stopping tolerance",0.779870955568099,"< 1, converged",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Equilibrium residual, forces reassembled",5.80722189280886e-11,"<= 1e-8",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Largest relative volume-budget excess",1.15222036185503e-16,"<= 1e-8",passed
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Restriction excludes some candidate bars",2048,"> 0",passed
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Design has active ties",28,"> 0",passed
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Active ties violating the restriction",0,"= 0",passed
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Largest forbidden tie-area entry",0,"= 0",passed
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Solver mask differs from reconstruction",0,"= 0",passed
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Strut material restricted on some bar",0,"= 0",passed
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Z/(PH) relative to release baseline",4.1310624172212e-16,"<= 1e-6",passed
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Z/(PH) recomputed from forces, abs. diff.",0,"<= 1e-10",passed
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Final area change / stopping tolerance",0.698330717186373,"< 1, converged",passed
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Equilibrium residual, forces reassembled",1.52629349628032e-10,"<= 1e-8",passed
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Largest relative volume-budget excess",0,"<= 1e-8",passed
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Nearest forbidden tie end above the band (in)",3.75,"",recorded
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Nearest forbidden bar angle from 0/90 (deg)",3.57633437499735,"",recorded
+Task 1,"R2-1","Ex3_deepbeam_tie_half_H","Active ties checked",24,"",recorded
+Task 1,"R2-1","Ex4_deepbeam_tie_0_90","Active ties checked",28,"",recorded
+Task 3,"R1-7, R2-4","W1","Inputs differing besides inactiveFactor, label, folder",0,"= 0",passed
+Task 3,"R1-7, R2-4","W1","Budgets and candidate bars identical",1,"= 1",passed
+Task 3,"R1-7, R2-4","W1, inactiveFactor 1e-06","Converged",1,"= 1",passed
+Task 3,"R1-7, R2-4","W1, inactiveFactor 1e-06","Equilibrium residual",5.6965260565905e-13,"<= 1e-8",passed
+Task 3,"R1-7, R2-4","W1, inactiveFactor 1e-06","Largest relative volume-budget excess",0,"<= 1e-8",passed
+Task 3,"R1-7, R2-4","W1, inactiveFactor 1e-06","Disconnected nodes in the drawn layout",0,"= 0",passed
+Task 3,"R1-7, R2-4","W1, inactiveFactor 1e-03","Converged",1,"= 1",passed
+Task 3,"R1-7, R2-4","W1, inactiveFactor 1e-03","Equilibrium residual",7.5973402964714e-13,"<= 1e-8",passed
+Task 3,"R1-7, R2-4","W1, inactiveFactor 1e-03","Largest relative volume-budget excess",0,"<= 1e-8",passed
+Task 3,"R1-7, R2-4","W1, inactiveFactor 1e-03","Disconnected nodes in the drawn layout",0,"= 0",passed
+Task 3,"R1-7, R2-4","W1","J difference, (default - calibrated)/calibrated",0.00574343790738115,"",recorded
+Task 3,"R1-7, R2-4","W1","Displayed members only in default",7,"",recorded
+Task 3,"R1-7, R2-4","W1","Displayed members only in calibrated",7,"",recorded
+Task 3,"R1-7, R2-4","W1","Displayed members in both",10,"",recorded
+Task 4,"R1-9","Deep beam, square grid","Invalid candidate bars (length, duplicate, through a node, outside)",0,"= 0",passed
+Task 4,"R1-9","Deep beam, square grid","Largest support/load snapping distance (in)",0,"= 0",passed
+Task 4,"R1-9","Deep beam, square grid","Converged",1,"= 1",passed
+Task 4,"R1-9","Deep beam, square grid","Equilibrium residual",9.91664790979969e-11,"<= 1e-8",passed
+Task 4,"R1-9","Deep beam, square grid","Largest relative volume-budget excess",0,"<= 1e-8",passed
+Task 4,"R1-9","Deep beam, square grid","Disconnected nodes in the drawn layout",0,"= 0",passed
+Task 4,"R1-9","Deep beam, rectangular grid","Invalid candidate bars (length, duplicate, through a node, outside)",0,"= 0",passed
+Task 4,"R1-9","Deep beam, rectangular grid","Largest support/load snapping distance (in)",0,"= 0",passed
+Task 4,"R1-9","Deep beam, rectangular grid","Converged",1,"= 1",passed
+Task 4,"R1-9","Deep beam, rectangular grid","Equilibrium residual",1.07654177799239e-10,"<= 1e-8",passed
+Task 4,"R1-9","Deep beam, rectangular grid","Largest relative volume-budget excess",1.15222036185434e-16,"<= 1e-8",passed
+Task 4,"R1-9","Deep beam, rectangular grid","Disconnected nodes in the drawn layout",0,"= 0",passed
+Task 4,"R1-9","Deep beam, nonuniform grid","Invalid candidate bars (length, duplicate, through a node, outside)",0,"= 0",passed
+Task 4,"R1-9","Deep beam, nonuniform grid","Largest support/load snapping distance (in)",0,"= 0",passed
+Task 4,"R1-9","Deep beam, nonuniform grid","Converged",1,"= 1",passed
+Task 4,"R1-9","Deep beam, nonuniform grid","Equilibrium residual",1.25931194027012e-10,"<= 1e-8",passed
+Task 4,"R1-9","Deep beam, nonuniform grid","Largest relative volume-budget excess",1.15222036185434e-16,"<= 1e-8",passed
+Task 4,"R1-9","Deep beam, nonuniform grid","Disconnected nodes in the drawn layout",0,"= 0",passed
+Task 4,"R1-9","square grid","J relative to archived Ex1 (same grid, symmetry averaging off here)",2.58197261829993e-12,"",recorded
+Task 2,"R1-5","W1, inactiveFactor 1e-06","Layer forces reproduce S.Fe, relative to max |Fe|",3.88324569480514e-13,"<= 1e-9",passed
+Task 2,"R1-5","W1, inactiveFactor 1e-06","Largest softened-layer force (force unit of the case)",4.22352939479533e-295,"",recorded
+Task 2,"R1-5","W1, inactiveFactor 1e-06","Softened share of the layerwise load path",8.34893309886379e-298,"",recorded
+Task 2,"R1-5","W1, inactiveFactor 1e-03","Layer forces reproduce S.Fe, relative to max |Fe|",3.50802700417505e-13,"<= 1e-9",passed
+Task 2,"R1-5","W1, inactiveFactor 1e-03","Largest softened-layer force (force unit of the case)",0,"",recorded
+Task 2,"R1-5","W1, inactiveFactor 1e-03","Softened share of the layerwise load path",0,"",recorded
+Task 2,"R1-5","Ex1_deepbeam_full_depth","Layer forces reproduce S.Fe, relative to max |Fe|",2.84814394280478e-11,"<= 1e-9",passed
+Task 2,"R1-5","Ex2_deepbeam_tie_23H","Layer forces reproduce S.Fe, relative to max |Fe|",7.33191285451295e-12,"<= 1e-9",passed
+Task 2,"R1-5","Ex3_deepbeam_tie_half_H","Layer forces reproduce S.Fe, relative to max |Fe|",2.20208296037806e-11,"<= 1e-9",passed
+Task 2,"R1-5","Ex3_deepbeam_tie_half_H","Largest softened-layer force (force unit of the case)",0,"",recorded
+Task 2,"R1-5","Ex3_deepbeam_tie_half_H","Softened share of the layerwise load path",0,"",recorded
+Task 2,"R1-5","Ex4_deepbeam_tie_0_90","Layer forces reproduce S.Fe, relative to max |Fe|",2.57194265877882e-11,"<= 1e-9",passed
+Task 2,"R1-5","Ex4_deepbeam_tie_0_90","Largest softened-layer force (force unit of the case)",0,"",recorded
+Task 2,"R1-5","Ex4_deepbeam_tie_0_90","Softened share of the layerwise load path",0,"",recorded
+Task 2,"R1-5","Ex5_deepbeam_tie_0_45_90","Layer forces reproduce S.Fe, relative to max |Fe|",2.55931942293251e-11,"<= 1e-9",passed
+Task 2,"R1-5","deepbeam_one_hole","Layer forces reproduce S.Fe, relative to max |Fe|",1.19779213488068e-14,"<= 1e-9",passed
+Task 2,"R1-5","rc_beam_four_holes","Layer forces reproduce S.Fe, relative to max |Fe|",1.88720150617834e-13,"<= 1e-9",passed
+Task 2,"R1-5","Zhang2018_Fig8c","Layer forces reproduce S.Fe, relative to max |Fe|",2.24842978817577e-13,"<= 1e-9",passed
+Task 2,"R1-5","Zhang2018_Fig8d","Layer forces reproduce S.Fe, relative to max |Fe|",9.96733596759191e-14,"<= 1e-9",passed
+Task 6,"R2-2","Zhang2018_Fig8d","Largest final residual of the eleven cases",6.98003884362325e-10,"< 1e-8",passed
+Task 6,"R2-2","eleven cases","Final residual minus last Newton residual",0,"= 0 (same quantity)",passed
+Task 6,"R2-5","Zhang2018_Fig7c","Active geometric bars",103,"",recorded
+Task 6,"R2-5","Zhang2018_Fig7c","Shown bars before merging",63,"",recorded
+Task 6,"R2-5","Zhang2018_Fig7c","Displayed members after merging",48,"",recorded
+Task 6,"R2-5","Zhang2018_Fig8c","Active geometric bars",139,"",recorded
+Task 6,"R2-5","Zhang2018_Fig8c","Shown bars before merging",63,"",recorded
+Task 6,"R2-5","Zhang2018_Fig8c","Displayed members after merging",48,"",recorded
+Task 6,"R2-5","Zhang2018_Fig8d","Active geometric bars",123,"",recorded
+Task 6,"R2-5","Zhang2018_Fig8d","Shown bars before merging",104,"",recorded
+Task 6,"R2-5","Zhang2018_Fig8d","Displayed members after merging",70,"",recorded
+Task 5,"R1-6","five deep beams","Spread of the common area scale",0,"= 0",passed
+Task 5,"R1-6","W1 pair","Spread of the common area scale",0,"= 0",passed

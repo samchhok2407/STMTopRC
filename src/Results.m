@@ -6,6 +6,7 @@ classdef Results
 %         Results.save(S,fig,outDir)    PNG + FIG + MAT + summary.txt
 %   S   = Results.load(name)            read one saved run back
 %         Results.rescale(cases,...)    redraw a study on ONE line-width scale
+%         Results.widthLegend(fig,S)    add an area legend for the line widths
 %
 % Nothing here changes a design.
 % SPDX-License-Identifier: GPL-3.0-or-later
@@ -128,7 +129,7 @@ col = [0 0 1; 0.85 0 0];
 if ~isempty(S.barColor), col = repmat(S.barColor(:).',2,1); end
 for e=1:size(M.E,1)
     plot(ax,S.NODE(M.E(e,:),1),S.NODE(M.E(e,:),2),'-','Color',col(M.mat(e),:), ...
-         'LineWidth',0.5+wMax*min(M.A(e)/gmax,1).^gam);
+         'LineWidth',Results.barWidth(M.A(e),gmax,wMax,gam));
 end
 % Every node, the same way in every case: an unfilled dark-grey circle
 plot(ax,S.NODE(:,1),S.NODE(:,2),'o','MarkerEdgeColor',dark, ...
@@ -178,6 +179,52 @@ if S.plotLoads
     end
 end
 xlim(ax,lim(1:2)); ylim(ax,lim(3:4));
+end
+
+%% ========================================================================
+function ax=widthLegend(fig,S)
+% Add a strip below the layout(s) drawn by Results.plot(S) that relates line
+% width to cross-sectional AREA, with the mapping Results.plot uses. Opt-in:
+% Results.plot never calls it. The width is not a force and not a physical
+% concrete strut width. A figure holding several layouts needs one legend only
+% if they share plotMaxArea, plotMaxWidth and plotWidthGamma.
+area = max(S.X,[],2);
+[gmax,wMax,gam] = Results.plotScale(S,max(area));
+unit = 'length^2';                       % areas are in squared length units
+parts = strtrim(strsplit(S.units,','));
+if numel(parts)>=2 && ~isempty(parts{2})
+    lenUnit = parts(~ismember(parts,{'N','kN','MN','kip','lb','lbf'}));
+    if ~isempty(lenUnit), unit = [lenUnit{1} '^2']; end
+end
+h = 52;                                  % strip height, points
+fig.Units = 'points'; pos = fig.Position;
+old = findobj(fig,'Type','axes','-depth',1);
+set(old,'Units','points');               % keep the drawings at their size
+low = pos(4);                            % lowest edge of the drawn boxes
+for a = old(:).'                         % 'axis equal' centres the box in the axes
+    q = a.Position; dy = diff(a.YLim);
+    low = min(low,q(2)+(q(4)-dy*min(q(3)/diff(a.XLim),q(4)/dy))/2);
+end
+grow = max(0,h-low);                     % use the empty space below them first
+fig.Position = [pos(1:3) pos(4)+grow];
+for a = old(:).', a.Position(2) = a.Position(2)+grow; end
+ax = axes(fig,'Units','points','Position',[0 low+grow-h pos(3) h], ...
+          'XLim',[0 pos(3)],'YLim',[0 h],'Visible','off');
+hold(ax,'on');
+fnt = {'FontName','Times New Roman','FontSize',10,'Color','k'};
+if gam==1, law = 'A/A_{max}'; else, law = sprintf('(A/A_{max})^{%.3g}',gam); end
+text(ax,pos(3)/2,h-9,sprintf(['Line width = cross-sectional area A (%s), not force: ' ...
+     '0.5 + %.3g %s pt, A_{max} = %.4g %s'],unit,wMax,law,gmax,unit), ...
+     fnt{:},'HorizontalAlignment','center');
+A = [0.1 0.25 0.5]*gmax;                 % round samples, then the full scale
+A = [round(A,2,'significant'), gmax];
+step = min(110,pos(3)/numel(A)); x0 = pos(3)/2-step*numel(A)/2;
+for k=1:numel(A)
+    x = x0+(k-1)*step;
+    plot(ax,x+[4 44],[16 16],'-','Color',[0.35 0.35 0.35], ...
+         'LineWidth',Results.barWidth(A(k),gmax,wMax,gam));
+    text(ax,x+50,16,sprintf('%.4g',A(k)),fnt{:});
+end
 end
 
 %% ========================================================================
@@ -478,6 +525,11 @@ for n = unique(S.suppNodes(:)).'
          'VerticalAlignment',vAl{2+t(2)});
     xyText(end+1,:) = p; %#ok<AGROW>
 end
+end
+
+function w=barWidth(A,gmax,wMax,gam)
+% Line width (pt) of area A: 0.5 pt offset plus the scaled area fraction
+w = 0.5+wMax*min(A/gmax,1).^gam;
 end
 
 function [amax,wMax,gam]=plotScale(S,ownMax)

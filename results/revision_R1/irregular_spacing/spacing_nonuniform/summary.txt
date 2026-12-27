@@ -1,0 +1,21 @@
+Deep beam, nonuniform grid
+----------------------------------------
+units           : kip, in
+mesh            : 16 x 4
+domain          : 4-corner outline, 0 opening(s), 85 nodes
+Vmax            : 493.338  493.338
+load path Z/(PH): 7.7715
+objective J=-Pi : 0.001098
+active members  : 50
+displayed members: 31
+drawn load path : OK
+material 1 volume: 493.338086556
+material 1 Vfrac : 0.5
+material 2 volume: 493.338086556
+material 2 Vfrac : 0.5
+filter alphaF   : 0.0001
+iterations      : 10303
+converged       : true
+run time (s)    : 69.3
+equil. residual : 1.26e-10
+equilibrium     : OK

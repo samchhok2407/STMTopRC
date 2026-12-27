@@ -2,7 +2,7 @@ function T = run_all_verification(outRoot)
 %RUN_ALL_VERIFICATION - Regenerate every result reported in the manuscript.
 %   run_all_verification runs the regression tests, the three panel cases, the
 %   five deep-beam cases and the three members with openings, checks each one,
-%   draws the convergence history (manuscript Fig. 6) and writes the common
+%   draws the convergence history (manuscript Fig. 7) and writes the common
 %   summary results/verification.csv.  No source file is edited.
 %
 %   run_all_verification(outRoot) writes the case folders, the convergence
@@ -11,7 +11,7 @@ function T = run_all_verification(outRoot)
 %   the shipped results/ untouched.
 %
 %   T is the summary table.  The function errors, after writing the table, if
-%   any case fails a check.
+%   any case or the tie-restriction regression fails a check.
 % SPDX-License-Identifier: GPL-3.0-or-later
 here = fileparts(mfilename('fullpath'));          % examples/
 root = fileparts(here);                            % repository root
@@ -60,11 +60,22 @@ hole   = {run_deepbeam_one_hole(outRoot), run_rc_beam_four_holes(outRoot), ...
           run_deepbeam_two_holes(outRoot)};
 cases  = [panel, beam, hole];
 
+%% ===== TIE-RESTRICTION REGRESSION =======================================
+%  One region and one angle case, on the results just computed. A failure is
+%  reported after the summary table is written.
+try
+    selftest_restrictions(beam{3},beam{4});
+    restrictionError = '';
+catch ME
+    restrictionError = ME.message;
+    fprintf(2,'  %s\n',restrictionError);
+end
+
 %  Each runner drew its layout against its own largest bar.  Redraw the
 %  deep-beam figures on ONE line-width scale, as printed.
 Results.rescale(beam, 'maxWidth', 8, 'gamma', 0.5);
 
-%  Convergence history of the shared-budget panel (manuscript Fig. 6)
+%  Convergence history of the shared-budget panel (manuscript Fig. 7)
 close(convergence_history(panel{2}, outDir));
 
 %% ===== CHECKS AND THE COMMON SUMMARY ====================================
@@ -95,6 +106,9 @@ failed = T.Case(~T.Passed);
 if ~isempty(failed)
     error('run_all_verification:failed','%d of %d case(s) failed a check:\n    %s', ...
           numel(failed),n,strjoin(failed,sprintf('\n    ')));
+end
+if ~isempty(restrictionError)
+    error('run_all_verification:restriction','Tie-restriction regression: %s',restrictionError);
 end
 fprintf('REGRESSION TESTS AND ALL %d MANUSCRIPT CASES PASSED\n',n);
 end

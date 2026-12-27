@@ -35,13 +35,20 @@ reinforced-concrete strut-and-tie models: the STMTopRC MATLAB package*.
 - `examples/run_all_verification.m` runs the regression tests and all eleven
   cases, checks each one against its release-regression baseline and writes
   `results/verification.csv`.
-- `tests/convergence_history.m` plots manuscript Fig. 6, the
+- `tests/convergence_history.m` plots manuscript Fig. 7, the
   convergence history (objective, maximum area change, material volume
   fractions) of the shared-budget panel; `S.hist.Vfrac` records the fractions
   per iteration.
 - Regression tests `selftest_ZhaoAppendixB`, `selftest_stateSolver`,
   `selftest_sensitivity`, `selftest_symmetry` and `selftest_robustness`, run
-  by `selftest_release`.
+  by `selftest_release`, and `selftest_restrictions` (tie region and tie
+  angle against the full-precision Z/(PH) baseline), run by
+  `run_all_verification`.
+- `examples/example_tie_restriction.m` (setting a tie restriction and reading
+  the load path and layout), `examples/run_irregular_spacing.m` (square,
+  rectangular and nonuniform grids, manuscript Fig. 4) and
+  `examples/run_reviewer_checks.m` (revision checks, `results/revision_R1/`).
+- `Results.widthLegend` adds a line-width (area) legend to a layout plot.
 - `S.elapsedSeconds` (the `Engine` call) is saved in every `result.mat`.
 - Layout plots (saved at 1000 dpi) can show the ground structure, domain
   boundary, applied loads, supports, reactions, and member forces or areas.
@@ -57,6 +64,7 @@ state solve converged. The panel objectives agree with the published values
 within 0.042%, computed from the full-precision objectives; the members with
 openings agree with the published ST-method member forces within 0.03 kN. The
 five deep-beam cases are demonstrations of tie restrictions, not numerical
-validation benchmarks. W1 depends on `inactiveFactor` (see `docs/examples.md`).
+validation benchmarks. W1 depends on `inactiveFactor` and on the filter start
+`Nfilter` (see `docs/examples.md`).
 The full-precision snapshot is `results/verification.csv`. These checks do not
 establish global optimality, stability or RC design capacity.

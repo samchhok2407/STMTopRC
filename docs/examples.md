@@ -70,4 +70,30 @@ comparison, not an independent validation. Rerunning the runner with only
 
 All four runs converge and satisfy equilibrium. From 1e-6 to 1e-4 the
 optimizer settles on one layout; only 1e-3 reaches the published W1 layout,
-with a 0.57% lower objective.
+with a 0.57% lower objective. The difference in J combines the changed
+constitutive parameter and the changed layout, so it does not rank the layouts.
+
+The result also depends on when the discrete filter starts. The default run
+stops at iteration 303, before the filter starts (`Nfilter = 350`), and keeps
+655 active bars, of which 25 are drawn. With `Nfilter = 200`, `inactiveFactor =
+1e-3` gives the same layout as the default value. The published layout is
+therefore obtained with `inactiveFactor = 1e-3` together with `Nfilter = 350`.
+`run_reviewer_checks` writes both layouts on one scale, the member changes and
+this check.
+
+## Grid spacing demonstration
+
+`run_irregular_spacing(outRoot)` solves the full-depth deep beam on three
+grids with the same supports, load, materials, full connectivity and a
+prescribed 493.34 in^3 per material. Supports and load are nodes of each grid.
+
+| Grid | Cells (in) | Nodes | Bars | J (kip in) | Z/(PH) | Active / displayed | Iterations |
+|---|---|---:|---:|---:|---:|---|---:|
+| square | 3.75 x 3.75 | 85 | 2196 | 1.0874e-3 | 7.729 | 44 / 31 | 716 |
+| rectangular | 3.75 x 5 | 68 | 1411 | 1.0957e-3 | 7.762 | 42 / 29 | 450 |
+| nonuniform | 3 to 5 x 3 to 4.5 | 85 | 2732 | 1.0982e-3 | 7.771 | 50 / 31 | 10303 |
+
+The layouts differ because the candidate nodes and bar directions differ. The
+nonuniform grid needs more than the default 10,000 iterations, so the runner
+sets `maxIter = 20000`. One beam on three grids does not show mesh independence
+or general robustness.

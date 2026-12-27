@@ -1,0 +1,4 @@
+Case,CellsX,CellsY,dxMin_in,dxMax_in,dyMin_in,dyMax_in,Nodes,CandidateBars,BudgetPerMaterial_in3,J_kipin,Z_over_PH,ActiveBars,DisplayedMembers,Iterations,Residual,Converged
+"Deep beam, square grid",16,4,3.75,3.75,3.75,3.75,85,2196,493.338086556,0.00108740500420562,7.72930194803529,44,31,716,9.91664790979969e-11,1
+"Deep beam, rectangular grid",16,3,3.75,3.75,5,5,68,1411,493.338086556,0.00109574123450051,7.76190476189492,42,29,450,1.07654177799239e-10,1
+"Deep beam, nonuniform grid",16,4,3,5,3,4.5,85,2732,493.338086556,0.00109819977125939,7.7714961962013,50,31,10303,1.25931194027012e-10,1

@@ -80,6 +80,17 @@ does not change any budget.
 inactive branch and can change the optimized layout (see the W1 study in
 [examples.md](examples.md)).
 
+A branch is *softened* (inactive) when a layer has area but its strain has the
+opposite sign: a tie layer in compression or a strut layer in tension. It keeps
+the modulus `inactiveFactor * max(Et,Ec)`. This does not apply to bars drawn in
+grey (candidate bars, usually with zero area), to bar-material pairs excluded
+by a tie restriction, or to layers with zero area: these carry no force.
+`tests/inactiveForceDiagnostics.m` computes the layer forces of a solved
+two-material design and reports the largest and summed softened force and the
+load-path-weighted sum of `|F_layer| L`, also as a fraction of the layerwise
+total. That total adds both layers of a bar, whereas `Results.loadPath` uses
+the net bar force. None of these sums is a percentage of the applied load.
+
 ## Ground structure and domain
 
 | name | default | meaning |
@@ -162,6 +173,24 @@ formulation `[Et 0; 0 Ec]`. With a single `[Et Ec]` row the same material also
 carries every strut, so a restriction would remove struts too; it is rejected
 with `Engine:tieRestrictionRequiresTwoMaterials`.
 
+Both ends of a tie must satisfy `y <= tieFrac * height` within 1e-9 length
+units, and its angle, taken modulo 180, must match within 1e-6 degrees.
+[example_tie_restriction.m](../examples/example_tie_restriction.m) is a short
+runnable example that sets both restrictions, reads `S.Z`, `S.X`, `S.BARS` and
+`S.NODE`, and draws the layout:
+
+```matlab
+p.tieFrac   = 0.5;            % ties at or below H/2
+p.tieAngles = [0 45 90];      % degrees; 45 also permits 135
+S = Engine(p);
+S.Z                                   % load path Z/(P*H)
+ties = find(S.X(:,1)>0);              % bars with tie area
+from = S.NODE(S.BARS(ties,1),:);      % [x y] of one end
+to   = S.NODE(S.BARS(ties,2),:);      % [x y] of the other
+fig = Results.plot(S);
+Results.widthLegend(fig,S);
+```
+
 ## Output
 
 | name | default | meaning |
@@ -185,6 +214,14 @@ with `Engine:tieRestrictionRequiresTwoMaterials`.
 `plotShowFrac`, `plotMaxArea`, `plotMaxWidth` and `plotWidthGamma` affect only
 the figure, never the design, `J` or `Z`. `Results.rescale(cases,'gamma',0.5)`
 redraws a set of runs on one common line-width scale.
+
+The line width is `0.5 + plotMaxWidth*(A/Amax)^plotWidthGamma` points, where
+`A` is the cross-sectional area of the bar (the larger of its two layers) and
+`Amax` is `plotMaxArea` or, by default, the largest area of the design. It is
+not a force and not the physical width of a concrete strut. Ties and struts of
+equal width can carry very different forces, because the two materials work at
+different forces per unit area. `Results.widthLegend(fig,S)` adds a legend
+with sample areas below the drawing; it is never drawn by default.
 
 ## Documentation-only
 
@@ -212,7 +249,8 @@ optimization stopping test.
 
 `S.nActive` counts the bars with nonzero area in the analysed design;
 `S.nShown` the bars drawn (area at least `plotShowFrac` of the largest); and
-`S.nMerged` the displayed members after collinear segments are merged. Only
+`S.nMerged` the displayed members after collinear segments are merged. All
+three count geometric bars: a bar with both tie and strut area counts once. Only
 the display uses the threshold and the merging; `J`, `Z` and the forces come
 from the full design. `S.elapsedSeconds` is the time of the whole `Engine`
 call (model, optimization and plotting, not file export) and is saved in
