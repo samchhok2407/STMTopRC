@@ -1,0 +1,21 @@
+Deep beam, rectangular grid
+----------------------------------------
+units           : kip, in
+mesh            : 16 x 3
+domain          : 4-corner outline, 0 opening(s), 68 nodes
+Vmax            : 493.338  493.338
+load path Z/(PH): 7.7619
+objective J=-Pi : 0.001096
+active members  : 42
+displayed members: 29
+drawn load path : OK
+material 1 volume: 493.338086556
+material 1 Vfrac : 0.5
+material 2 volume: 493.338086556
+material 2 Vfrac : 0.5
+filter alphaF   : 0.0001
+iterations      : 450
+converged       : true
+run time (s)    : 2.4
+equil. residual : 1.08e-10
+equilibrium     : OK

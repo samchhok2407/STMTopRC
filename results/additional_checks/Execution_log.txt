@@ -1,0 +1,804 @@
+MATLAB 26.1.0.3251617 (R2026a) Update 2 on PCWIN64
+Appendix B PASSED: Z/(PH)=8.08333333333; rounded-input sum=8.086; source label=8.08
+State solver PASSED: 13 bars; relative difference u 7.8e-10, forces 6.0e-10, J 1.4e-14
+Sensitivity PASSED: 6 members (3 tie, 3 strut); max relative difference 3.4e-08 (h = 1e-4 x)
+Symmetry detection PASSED: 2 symmetric and 4 non-averaged cases.
+Robustness PASSED: Newton failure stops the run, maxIter flagged, units kN-m vs N-mm max rel. diff (F, J, Z, X) 1.5e-11, one-material tie limits refused, symmetry J diff 5.8e-10, input checks (materials, evaluated areas, grid lines).
+
+  STM run
+  27 nodes | 226 bars | tie allowed 226/226 | Vmax=[52.71 52.71]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1        0.084310     1.463e-01     12.2473
+    50        0.010891     5.507e-03      8.0229
+   100        0.010837     4.647e-04      8.0015
+   150        0.010834     3.097e-05      8.0001
+   200        0.010834     1.484e-06      8.0000
+   250        0.010833     1.300e-07      8.0000
+   300        0.010833     1.019e-08      8.0000
+   331        0.010833     9.982e-10      8.0000   (converged)
+  saved results to: <tempdir>\tpfa25c26b_5e9f_44f0_9243_14da534a2a72
+Release regression checks PASSED.
+
+  Zhang2018 Fig. 7(c)  --  1 material, 1 volume constraint
+  341 nodes | 19632 bars | tie allowed 19632/19632 | Vmax=[0.15]
+  iter         J = -Pi       max|dX|
+     1        0.003698     1.000e-02
+    50        1.147633     1.559e-05
+   100        1.140286     5.695e-06
+   150        1.138087     4.003e-06
+   200        1.137227     2.484e-06
+   250        1.136831     1.766e-06
+   300        1.136624     1.159e-06
+   350        1.136509     6.964e-07
+   400        1.136449     8.753e-07
+   418        1.136423     4.100e-07   (converged)
+  saved results to: <repo>\results\additional_checks\verification\Zhang2018_Fig7c
+
+  Zhang2018 Fig. 8(c)  --  2 materials, 1 volume constraint
+  341 nodes | 19632 bars | tie allowed 19632/19632 | Vmax=[0.15]
+  iter         J = -Pi       max|dX|
+     1        0.003698     1.000e-02
+    50        1.147765     1.575e-05
+   100        1.140292     4.569e-06
+   150        1.138106     3.231e-06
+   200        1.137219     2.123e-06
+   250        1.136819     1.513e-06
+   300        1.136614     1.157e-06
+   350        1.136499     8.221e-07
+   391        1.136442     4.251e-07   (converged)
+  saved results to: <repo>\results\additional_checks\verification\Zhang2018_Fig8c
+
+  Zhang2018 Fig. 8(d)  --  2 materials, 2 volume constraints
+  341 nodes | 19632 bars | tie allowed 19632/19632 | Vmax=[0.075 0.075]
+  iter         J = -Pi       max|dX|
+     1        0.003698     1.000e-02
+    50        1.191448     1.278e-05
+   100        1.182532     6.473e-06
+   150        1.180667     7.340e-06
+   200        1.180088     4.319e-06
+   250        1.179811     3.193e-06
+   300        1.179669     2.419e-06
+   350        1.179586     1.394e-06
+   400        1.179533     9.093e-07
+   450        1.179498     4.424e-07
+   450        1.179498     4.424e-07   (converged)
+  saved results to: <repo>\results\additional_checks\verification\Zhang2018_Fig8d
+
+  Ex1  --  deep beam, ties full depth, any angle
+  85 nodes | 2196 bars | tie allowed 2196/2196 | Vmax=[493.3 493.3]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1        0.019897     9.789e-01     12.2117
+    50        0.001099     3.775e-02      7.7735
+   100        0.001091     1.743e-02      7.7422
+   150        0.001089     9.006e-03      7.7345
+   200        0.001088     2.286e-03      7.7318
+   250        0.001088     1.290e-03      7.7306
+   300        0.001088     8.698e-04      7.7301
+   350        0.001088     5.851e-04      7.7298
+   400        0.001087     4.475e-04      7.7296
+   450        0.001087     2.990e-04      7.7295
+   500        0.001087     1.960e-04      7.7294
+   550        0.001087     1.393e-04      7.7294
+   600        0.001087     1.001e-04      7.7294
+   650        0.001087     7.161e-05      7.7293
+   700        0.001087     5.404e-05      7.7293
+   716        0.001087     3.316e-06      7.7293   (converged)
+  saved results to: <repo>\results\additional_checks\verification\Ex1_deepbeam_full_depth
+
+  Ex2  --  deep beam, ties below 2H/3
+  52 nodes | 835 bars | tie allowed 458/835 | Vmax=[190.4 190.4]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1        0.054454     4.004e-01     14.1076
+    50        0.002930     7.228e-03      7.8970
+   100        0.002922     3.814e-03      7.8852
+   150        0.002920     2.872e-03      7.8819
+   200        0.002919     2.629e-03      7.8802
+   250        0.002918     2.432e-03      7.8791
+   300        0.002917     2.258e-03      7.8782
+   350        0.002917     1.595e-03      7.8776
+   400        0.002916     1.223e-03      7.8771
+   450        0.002916     1.092e-03      7.8767
+   500        0.002916     9.949e-04      7.8763
+   550        0.002916     6.673e-04      7.8760
+   600        0.002916     5.863e-04      7.8758
+   650        0.002915     3.711e-04      7.8757
+   700        0.002915     3.205e-04      7.8755
+   750        0.002915     2.799e-04      7.8754
+   800        0.002915     1.828e-04      7.8753
+   850        0.002915     1.438e-04      7.8752
+   900        0.002915     1.129e-04      7.8752
+   950        0.002915     9.652e-05      7.8752
+  1000        0.002915     8.449e-05      7.8751
+  1050        0.002915     7.507e-05      7.8751
+  1100        0.002915     4.255e-05      7.8751
+  1150        0.002915     3.329e-05      7.8751
+  1200        0.002915     2.645e-05      7.8750
+  1250        0.002915     2.036e-05      7.8750
+  1300        0.002915     1.591e-05      7.8750
+  1350        0.002915     1.308e-05      7.8750
+  1400        0.002915     1.176e-05      7.8750
+  1450        0.002915     1.064e-05      7.8750
+  1500        0.002915     9.394e-06      7.8750
+  1544        0.002915     3.343e-06      7.8750   (converged)
+  saved results to: <repo>\results\additional_checks\verification\Ex2_deepbeam_tie_23H
+
+  Ex3  --  deep beam, ties below H/2
+  85 nodes | 2196 bars | tie allowed 770/2196 | Vmax=[493.3 493.3]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1        0.035045     9.987e-01     14.3629
+    50        0.001125     3.790e-02      7.8742
+   100        0.001120     8.278e-03      7.8577
+   150        0.001120     5.613e-03      7.8542
+   200        0.001119     2.325e-03      7.8527
+   250        0.001119     1.594e-03      7.8520
+   300        0.001119     6.268e-04      7.8516
+   350        0.001119     4.073e-04      7.8514
+   400        0.001119     7.077e-05      7.8512
+   450        0.001119     4.181e-04      7.8512
+   452        0.001119     7.488e-06      7.8512   (converged)
+  saved results to: <repo>\results\additional_checks\verification\Ex3_deepbeam_tie_half_H
+
+  Ex4  --  deep beam, ties at 0/90 deg
+  85 nodes | 2196 bars | tie allowed 148/2196 | Vmax=[493.3 493.3]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1        0.068075     3.486e+00     11.9862
+    50        0.001335     2.838e-02      8.6477
+   100        0.001326     1.773e-02      8.6174
+   150        0.001323     1.256e-02      8.6086
+   200        0.001322     9.523e-03      8.6048
+   250        0.001322     5.631e-03      8.6029
+   300        0.001322     4.729e-03      8.6019
+   350        0.001321     3.744e-03      8.6012
+   400        0.001321     1.219e-03      8.6008
+   450        0.001321     8.638e-04      8.6005
+   500        0.001321     7.867e-04      8.6004
+   550        0.001321     6.085e-04      8.6003
+   600        0.001321     4.732e-04      8.6002
+   650        0.001321     3.661e-04      8.6001
+   700        0.001321     2.822e-04      8.6001
+   750        0.001321     2.169e-04      8.6001
+   800        0.001321     1.659e-04      8.6000
+   850        0.001321     1.270e-04      8.6000
+   900        0.001321     9.715e-05      8.6000
+   950        0.001321     7.425e-05      8.6000
+  1000        0.001321     5.672e-05      8.6000
+  1050        0.001321     4.331e-05      8.6000
+  1065        0.001321     6.044e-06      8.6000   (converged)
+  saved results to: <repo>\results\additional_checks\verification\Ex4_deepbeam_tie_0_90
+
+  Ex5  --  deep beam, ties at 0/45/90 deg
+  85 nodes | 2196 bars | tie allowed 276/2196 | Vmax=[493.3 493.3]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1        0.048908     3.426e+00     11.0207
+    50        0.001136     1.985e-02      7.9171
+   100        0.001129     1.462e-02      7.8895
+   150        0.001127     1.339e-02      7.8831
+   200        0.001126     5.313e-03      7.8805
+   250        0.001126     4.275e-03      7.8791
+   300        0.001126     3.653e-03      7.8782
+   350        0.001126     3.313e-03      7.8776
+   400        0.001125     3.092e-03      7.8771
+   450        0.001125     2.255e-03      7.8767
+   500        0.001125     2.133e-03      7.8764
+   550        0.001125     1.772e-03      7.8761
+   600        0.001125     1.481e-03      7.8759
+   650        0.001125     1.272e-03      7.8757
+   700        0.001125     1.098e-03      7.8756
+   750        0.001125     9.539e-04      7.8755
+   800        0.001125     8.359e-04      7.8754
+   850        0.001125     5.349e-04      7.8753
+   900        0.001125     4.444e-04      7.8752
+   950        0.001125     3.713e-04      7.8752
+  1000        0.001125     3.124e-04      7.8751
+  1050        0.001125     2.209e-04      7.8751
+  1100        0.001125     1.829e-04      7.8751
+  1150        0.001125     1.524e-04      7.8751
+  1200        0.001125     1.280e-04      7.8751
+  1250        0.001125     1.085e-04      7.8750
+  1300        0.001125     7.413e-05      7.8750
+  1350        0.001125     5.736e-05      7.8750
+  1400        0.001125     4.743e-05      7.8750
+  1450        0.001125     3.950e-05      7.8750
+  1500        0.001125     3.319e-05      7.8750
+  1550        0.001125     2.815e-05      7.8750
+  1600        0.001125     2.414e-05      7.8750
+  1650        0.001125     1.492e-05      7.8750
+  1700        0.001125     1.232e-05      7.8750
+  1709        0.001125     9.487e-06      7.8750   (converged)
+  saved results to: <repo>\results\additional_checks\verification\Ex5_deepbeam_tie_0_45_90
+  left-right symmetry: NO -- symmetry averaging disabled
+
+  RC deep beam with one hole
+  45 nodes | 401 bars | tie allowed 129/401 | Vmax=[7.809e+06 7.809e+06]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1  8542356.813146     3.346e+02      9.3765
+    50   459136.600730     1.429e+00      5.3380
+   100   458528.586231     2.720e-02      5.3334
+   145   458517.396324     7.559e-04      5.3333   (converged)
+  saved results to: <repo>\results\additional_checks\verification\deepbeam_one_hole
+  left-right symmetry: NO -- symmetry averaging disabled
+
+  RC beam with four holes
+  76 nodes | 1057 bars | tie allowed 229/1057 | Vmax=[1.449e+07 1.449e+07]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1   136548.260830     1.055e+03     44.5627
+    50     4543.956424     2.441e+00     28.6110
+   100     4541.169230     4.536e-01     28.6018
+   150     4540.859558     1.797e-01     28.6008
+   200     4540.732217     7.436e-02     28.6003
+   250     4540.678514     3.008e-02     28.6001
+   300     4540.655692     1.353e-02     28.6001
+   350     4540.645914     1.883e-01     28.6000
+   356     4540.638426     7.950e-04     28.6000   (converged)
+  saved results to: <repo>\results\additional_checks\verification\rc_beam_four_holes
+  left-right symmetry: NO -- symmetry averaging disabled
+
+  RC deep beam with two holes (W1)
+  68 nodes | 891 bars | tie allowed 891/891 | Vmax=[4.197e+06 4.197e+06]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1     7790.558901     2.864e+02      7.4368
+    50      462.949796     8.447e+00      3.7439
+   100      461.056369     2.008e+00      3.7326
+   150      460.710216     2.466e-01      3.7306
+   200      460.651921     9.724e-02      3.7302
+   250      460.641712     1.103e-02      3.7302
+   300      460.638027     1.434e-02      3.7301
+   350      460.605107     2.903e-01      3.7299
+   400      460.147725     3.388e+00      3.7272
+   450      458.579882     3.626e+00      3.7177
+   500      458.059293     4.456e-01      3.7146
+   550      458.012994     2.769e-02      3.7143
+   570      458.009413     9.029e-04      3.7143   (converged)
+  saved results to: <repo>\results\additional_checks\verification\deepbeam_two_holes
+  Ex3  --  deep beam, ties below H/2: 1426 of 2196 candidate bars forbidden to ties, 24 active ties
+                        Check                          Value             Limit           Pass 
+    _____________________________________________    __________    __________________    _____
+
+    {'Restriction excludes some candidate bars' }          1426    {'> 0'           }    true 
+    {'Design has active ties'                   }            24    {'> 0'           }    true 
+    {'Active ties violating the restriction'    }             0    {'= 0'           }    true 
+    {'Largest forbidden tie-area entry'         }             0    {'= 0'           }    true 
+    {'Solver mask differs from reconstruction'  }             0    {'= 0'           }    true 
+    {'Strut material restricted on some bar'    }             0    {'= 0'           }    true 
+    {'Z/(PH) relative to release baseline'      }             0    {'<= 1e-6'       }    true 
+    {'Z/(PH) recomputed from forces, abs. diff.'}             0    {'<= 1e-10'      }    true 
+    {'Final area change / stopping tolerance'   }       0.77987    {'< 1, converged'}    true 
+    {'Equilibrium residual, forces reassembled' }    5.8072e-11    {'<= 1e-8'       }    true 
+    {'Largest relative volume-budget excess'    }    1.1522e-16    {'<= 1e-8'       }    true 
+
+  Ex4  --  deep beam, ties at 0/90 deg: 2048 of 2196 candidate bars forbidden to ties, 28 active ties
+                        Check                          Value             Limit           Pass 
+    _____________________________________________    __________    __________________    _____
+
+    {'Restriction excludes some candidate bars' }          2048    {'> 0'           }    true 
+    {'Design has active ties'                   }            28    {'> 0'           }    true 
+    {'Active ties violating the restriction'    }             0    {'= 0'           }    true 
+    {'Largest forbidden tie-area entry'         }             0    {'= 0'           }    true 
+    {'Solver mask differs from reconstruction'  }             0    {'= 0'           }    true 
+    {'Strut material restricted on some bar'    }             0    {'= 0'           }    true 
+    {'Z/(PH) relative to release baseline'      }    4.1311e-16    {'<= 1e-6'       }    true 
+    {'Z/(PH) recomputed from forces, abs. diff.'}             0    {'<= 1e-10'      }    true 
+    {'Final area change / stopping tolerance'   }       0.69833    {'< 1, converged'}    true 
+    {'Equilibrium residual, forces reassembled' }    1.5263e-10    {'<= 1e-8'       }    true 
+    {'Largest relative volume-budget excess'    }             0    {'<= 1e-8'       }    true 
+
+Tie-restriction regression PASSED: one region case and one angle case.
+  saved results to: <repo>\results\additional_checks\verification\Ex1_deepbeam_full_depth
+  saved results to: <repo>\results\additional_checks\verification\Ex2_deepbeam_tie_23H
+  saved results to: <repo>\results\additional_checks\verification\Ex3_deepbeam_tie_half_H
+  saved results to: <repo>\results\additional_checks\verification\Ex4_deepbeam_tie_0_90
+  saved results to: <repo>\results\additional_checks\verification\Ex5_deepbeam_tie_0_45_90
+  ONE line-width scale over 5 case(s): full width = 9.77492 area units,
+  width on area^0.5.  Thickness now compares across these figures;
+  WHICH members are drawn is unchanged.
+Zhang2018 Fig. 8(c)  --  2 materials, 1 volume constraint: 391 iterations, J = 1.136, final dX 4.25e-07 below tolerance 4.27e-07, fractions 0.62/0.38
+                                 Case                                     J           Z       Active    Displayed    Iterations    Seconds     Residual     Converged    Equilibrium    Connectivity    VolumeOK    ReleaseBaselineJ    BaselineRelDiffJ    Passed     VerifiedDate 
+    ______________________________________________________________    __________    ______    ______    _________    __________    _______    __________    _________    ___________    ____________    ________    ________________    ________________    ______    ______________
+
+    {'Zhang2018 Fig. 7(c)  --  1 material, 1 volume constraint'  }        1.1364       NaN     103         48            418        15.933    5.1115e-10      true          true           true          true              1.1364                   0       true      {'2026-12-28'}
+    {'Zhang2018 Fig. 8(c)  --  2 materials, 1 volume constraint' }        1.1364       NaN     139         48            391        18.011    2.2511e-10      true          true           true          true              1.1364          3.4701e-13       true      {'2026-12-28'}
+    {'Zhang2018 Fig. 8(d)  --  2 materials, 2 volume constraints'}        1.1795       NaN     123         70            450        22.459      6.98e-10      true          true           true          true              1.1795          4.1416e-15       true      {'2026-12-28'}
+    {'Ex1  --  deep beam, ties full depth, any angle'            }     0.0010874    7.7293      44         31            716        5.6077    9.3614e-11      true          true           true          true           0.0010874          2.1636e-12       true      {'2026-12-28'}
+    {'Ex2  --  deep beam, ties below 2H/3'                       }      0.002915     7.875      26         15           1544        5.8671    3.4986e-11      true          true           true          true            0.002915          2.2287e-13       true      {'2026-12-28'}
+    {'Ex3  --  deep beam, ties below H/2'                        }     0.0011187    7.8512      40         27            452          3.76    5.8072e-11      true          true           true          true           0.0011187          1.7173e-12       true      {'2026-12-28'}
+    {'Ex4  --  deep beam, ties at 0/90 deg'                      }      0.001321       8.6      54         33           1065        8.1066    1.5263e-10      true          true           true          true            0.001321          1.6858e-13       true      {'2026-12-28'}
+    {'Ex5  --  deep beam, ties at 0/45/90 deg'                   }     0.0011249     7.875      54         23           1709        12.713    1.0416e-10      true          true           true          true           0.0011249          2.3132e-15       true      {'2026-12-28'}
+    {'RC deep beam with one hole'                                }    4.5852e+05    5.3333     258          7            145       0.35508    1.5447e-13      true          true           true          true          4.5852e+05          6.3474e-15       true      {'2026-12-28'}
+    {'RC beam with four holes'                                   }        4540.6      28.6      56         23            356        1.9765    7.9086e-13      true          true           true          true              4540.6          4.2063e-15       true      {'2026-12-28'}
+    {'RC deep beam with two holes (W1)'                          }        458.01    3.7143      33         17            570        2.3355    7.5973e-13      true          true           true          true              458.01          1.3267e-13       true      {'2026-12-28'}
+
+  summary written to: <repo>\results\additional_checks\verification\verification.csv
+REGRESSION TESTS AND ALL 11 MANUSCRIPT CASES PASSED
+== run_all_verification exit code 0
+  Ex3  --  deep beam, ties below H/2: 1426 of 2196 candidate bars forbidden to ties, 24 active ties
+                        Check                          Value             Limit           Pass 
+    _____________________________________________    __________    __________________    _____
+
+    {'Restriction excludes some candidate bars' }          1426    {'> 0'           }    true 
+    {'Design has active ties'                   }            24    {'> 0'           }    true 
+    {'Active ties violating the restriction'    }             0    {'= 0'           }    true 
+    {'Largest forbidden tie-area entry'         }             0    {'= 0'           }    true 
+    {'Solver mask differs from reconstruction'  }             0    {'= 0'           }    true 
+    {'Strut material restricted on some bar'    }             0    {'= 0'           }    true 
+    {'Z/(PH) relative to release baseline'      }             0    {'<= 1e-6'       }    true 
+    {'Z/(PH) recomputed from forces, abs. diff.'}             0    {'<= 1e-10'      }    true 
+    {'Final area change / stopping tolerance'   }       0.77987    {'< 1, converged'}    true 
+    {'Equilibrium residual, forces reassembled' }    5.8072e-11    {'<= 1e-8'       }    true 
+    {'Largest relative volume-budget excess'    }    1.1522e-16    {'<= 1e-8'       }    true 
+
+  Ex4  --  deep beam, ties at 0/90 deg: 2048 of 2196 candidate bars forbidden to ties, 28 active ties
+                        Check                          Value             Limit           Pass 
+    _____________________________________________    __________    __________________    _____
+
+    {'Restriction excludes some candidate bars' }          2048    {'> 0'           }    true 
+    {'Design has active ties'                   }            28    {'> 0'           }    true 
+    {'Active ties violating the restriction'    }             0    {'= 0'           }    true 
+    {'Largest forbidden tie-area entry'         }             0    {'= 0'           }    true 
+    {'Solver mask differs from reconstruction'  }             0    {'= 0'           }    true 
+    {'Strut material restricted on some bar'    }             0    {'= 0'           }    true 
+    {'Z/(PH) relative to release baseline'      }    4.1311e-16    {'<= 1e-6'       }    true 
+    {'Z/(PH) recomputed from forces, abs. diff.'}             0    {'<= 1e-10'      }    true 
+    {'Final area change / stopping tolerance'   }       0.69833    {'< 1, converged'}    true 
+    {'Equilibrium residual, forces reassembled' }    1.5263e-10    {'<= 1e-8'       }    true 
+    {'Largest relative volume-budget excess'    }             0    {'<= 1e-8'       }    true 
+
+Tie-restriction regression PASSED: one region case and one angle case.
+  left-right symmetry: NO -- symmetry averaging disabled
+
+  RC deep beam with two holes (W1), inactiveFactor = 1e-6
+  68 nodes | 891 bars | tie allowed 891/891 | Vmax=[4.197e+06 4.197e+06]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1     7837.572857     3.857e+02      7.4380
+    50      462.860977     1.141e+01      3.7434
+   100      461.041000     1.694e+00      3.7326
+   150      460.708046     4.919e-01      3.7306
+   200      460.651578     1.042e-01      3.7302
+   250      460.641766     9.545e-03      3.7302
+   300      460.640012     2.669e-03      3.7302
+   303      460.639974     1.854e-03      3.7302   (converged)
+  saved results to: <repo>\results\additional_checks\W1_comparison\inactiveFactor_1e-6
+  saved results to: <repo>\results\additional_checks\W1_comparison\inactiveFactor_1e-3
+  saved results to: <repo>\results\additional_checks\W1_comparison\inactiveFactor_1e-6
+            Status              Kind       x1_mm    y1_mm    x2_mm    y2_mm    Force_default_kN    Force_calibrated_kN    ForceChange_kN    Area_default_mm2    Area_calibrated_mm2
+    ______________________    _________    _____    _____    _____    _____    ________________    ___________________    ______________    ________________    ___________________
+
+    {'in both'           }    {'strut'}       0        0        0      200            -100                  -100           -0.00013451           1220.8               1224.2       
+    {'in both'           }    {'strut'}    1800        0     1800      200            -100                  -100           -0.00013451           1220.8               1224.2       
+    {'in both'           }    {'strut'}       0      200      200      600         -95.831               -95.831           -0.00012888           1169.9               1173.2       
+    {'in both'           }    {'strut'}     200      600      600     1200         -103.02               -103.02            2.3105e-05           1257.7               1261.2       
+    {'in both'           }    {'strut'}    1600      600     1800      200         -95.831               -95.831           -0.00012888           1169.9               1173.2       
+    {'in both'           }    {'strut'}     600     1200     1200     1200         -52.379               -57.143               -4.7643           639.46               699.56       
+    {'in both'           }    {'strut'}    1200     1200     1600      600         -103.02               -103.02            2.3105e-05           1257.7               1261.2       
+    {'in both'           }    {'tie'  }     600        0     1200        0          47.619                42.857               -4.7616           1925.4               1748.9       
+    {'in both'           }    {'tie'  }    1200        0     1800      200          45.175                45.175             6.094e-05           1826.6               1843.5       
+    {'in both'           }    {'tie'  }       0      200      600        0          45.175                45.175             6.094e-05           1826.6               1843.5       
+    {'only in calibrated'}    {'strut'}     600        0      600      600             NaN               -14.286                   NaN              NaN               174.89       
+    {'only in calibrated'}    {'strut'}    1200        0     1200      600             NaN               -14.286                   NaN              NaN               174.89       
+    {'only in calibrated'}    {'strut'}     600      600      600     1200             NaN               -14.286                   NaN              NaN               174.89       
+    {'only in calibrated'}    {'strut'}    1200      600     1200     1200             NaN               -14.286                   NaN              NaN               174.89       
+    {'only in calibrated'}    {'tie'  }     200      600      600      600             NaN                14.286                   NaN              NaN               582.97       
+    {'only in calibrated'}    {'tie'  }     600      600     1200      600             NaN                14.286                   NaN              NaN               582.97       
+    {'only in calibrated'}    {'tie'  }    1200      600     1600      600             NaN                14.286                   NaN              NaN               582.97       
+    {'only in default'   }    {'strut'}     600        0      800      600         -15.056                   NaN                   NaN           183.81                  NaN       
+    {'only in default'   }    {'strut'}    1000      600     1200        0         -15.056                   NaN                   NaN           183.81                  NaN       
+    {'only in default'   }    {'strut'}    1000      600     1200     1200         -15.056                   NaN                   NaN           183.81                  NaN       
+    {'only in default'   }    {'strut'}     600     1200      800      600         -15.056                   NaN                   NaN           183.81                  NaN       
+    {'only in default'   }    {'tie'  }     200      600      800      600          14.286                   NaN                   NaN           577.62                  NaN       
+    {'only in default'   }    {'tie'  }     800      600     1000      600          4.7634                   NaN                   NaN            192.6                  NaN       
+    {'only in default'   }    {'tie'  }    1000      600     1600      600          14.286                   NaN                   NaN           577.62                  NaN       
+
+    inactiveFactor    Nfilter    J_kNmm    Z_over_PH    Iterations    Converged    ActiveBars    DisplayedMembers    SameForcesAsCalibrated    SameForcesAsDefault
+    ______________    _______    ______    _________    __________    _________    __________    ________________    ______________________    ___________________
+
+        1e-06           200      460.64     3.7302         259          true           25               17                   false                    true        
+        1e-06           350      460.64     3.7302         303          true          655               17                   false                    true        
+        0.001           200      460.64     3.7302         260          true           25               17                   false                    true        
+        0.001           350      458.01     3.7143         570          true           33               17                   true                     false       
+
+  left-right symmetry: NO -- symmetry averaging disabled
+
+  Deep beam, square grid
+  85 nodes | 2196 bars | tie allowed 2196/2196 | Vmax=[493.3 493.3]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1        0.019897     9.789e-01     12.2117
+    50        0.001099     3.775e-02      7.7735
+   100        0.001091     1.743e-02      7.7422
+   150        0.001089     9.006e-03      7.7345
+   200        0.001088     2.286e-03      7.7318
+   250        0.001088     1.290e-03      7.7306
+   300        0.001088     8.698e-04      7.7301
+   350        0.001088     5.851e-04      7.7298
+   400        0.001087     4.475e-04      7.7296
+   450        0.001087     2.990e-04      7.7295
+   500        0.001087     1.960e-04      7.7294
+   550        0.001087     1.393e-04      7.7294
+   600        0.001087     1.001e-04      7.7294
+   650        0.001087     7.161e-05      7.7293
+   700        0.001087     5.404e-05      7.7293
+   716        0.001087     3.316e-06      7.7293   (converged)
+  saved results to: <repo>\results\additional_checks\irregular_spacing\spacing_square
+  left-right symmetry: NO -- symmetry averaging disabled
+
+  Deep beam, rectangular grid
+  68 nodes | 1411 bars | tie allowed 1411/1411 | Vmax=[493.3 493.3]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1        0.025363     1.156e+00     12.5007
+    50        0.001110     4.797e-02      7.8180
+   100        0.001100     2.989e-02      7.7789
+   150        0.001097     7.921e-03      7.7673
+   200        0.001096     3.956e-03      7.7640
+   250        0.001096     2.361e-03      7.7627
+   300        0.001096     5.376e-04      7.7623
+   350        0.001096     3.259e-04      7.7621
+   400        0.001096     1.025e-04      7.7620
+   450        0.001096     4.992e-06      7.7619
+   450        0.001096     4.992e-06      7.7619   (converged)
+  saved results to: <repo>\results\additional_checks\irregular_spacing\spacing_rectangular
+  left-right symmetry: NO -- symmetry averaging disabled
+
+  Deep beam, nonuniform grid
+  85 nodes | 2732 bars | tie allowed 2732/2732 | Vmax=[493.3 493.3]
+  iter         J = -Pi       max|dX|     Z/(P H)
+     1        0.015527     8.731e-01     12.0502
+    50        0.001112     3.422e-02      7.8257
+   100        0.001104     2.544e-02      7.7958
+   150        0.001102     1.976e-02      7.7856
+   200        0.001101     1.613e-02      7.7805
+   250        0.001100     6.748e-03      7.7774
+   300        0.001099     4.876e-03      7.7754
+   350        0.001099     3.567e-03      7.7742
+   400        0.001099     2.197e-03      7.7734
+   450        0.001099     2.174e-03      7.7728
+   500        0.001098     1.325e-03      7.7725
+   550        0.001098     1.220e-03      7.7722
+   600        0.001098     1.156e-03      7.7721
+   650        0.001098     1.115e-03      7.7720
+   700        0.001098     1.098e-03      7.7719
+   750        0.001098     1.097e-03      7.7718
+   800        0.001098     1.077e-03      7.7718
+   850        0.001098     1.082e-03      7.7718
+   900        0.001098     1.012e-03      7.7717
+   950        0.001098     1.022e-03      7.7717
+  1000        0.001098     5.259e-04      7.7717
+  1050        0.001098     5.256e-04      7.7717
+  1100        0.001098     5.249e-04      7.7717
+  1150        0.001098     5.231e-04      7.7717
+  1200        0.001098     5.202e-04      7.7716
+  1250        0.001098     5.147e-04      7.7716
+  1300        0.001098     5.096e-04      7.7716
+  1350        0.001098     5.040e-04      7.7716
+  1400        0.001098     4.980e-04      7.7716
+  1450        0.001098     4.905e-04      7.7716
+  1500        0.001098     4.842e-04      7.7716
+  1550        0.001098     4.769e-04      7.7716
+  1600        0.001098     4.689e-04      7.7716
+  1650        0.001098     4.600e-04      7.7716
+  1700        0.001098     4.503e-04      7.7716
+  1750        0.001098     4.400e-04      7.7716
+  1800        0.001098     4.291e-04      7.7716
+  1850        0.001098     4.176e-04      7.7716
+  1900        0.001098     4.056e-04      7.7716
+  1950        0.001098     3.932e-04      7.7716
+  2000        0.001098     3.804e-04      7.7716
+  2050        0.001098     3.673e-04      7.7716
+  2100        0.001098     3.540e-04      7.7716
+  2150        0.001098     3.424e-04      7.7716
+  2200        0.001098     3.320e-04      7.7716
+  2250        0.001098     3.214e-04      7.7716
+  2300        0.001098     3.109e-04      7.7716
+  2350        0.001098     3.002e-04      7.7715
+  2400        0.001098     2.894e-04      7.7715
+  2450        0.001098     2.789e-04      7.7715
+  2500        0.001098     2.683e-04      7.7715
+  2550        0.001098     2.580e-04      7.7715
+  2600        0.001098     2.479e-04      7.7715
+  2650        0.001098     2.379e-04      7.7715
+  2700        0.001098     2.282e-04      7.7715
+  2750        0.001098     2.046e-04      7.7715
+  2800        0.001098     1.938e-04      7.7715
+  2850        0.001098     1.835e-04      7.7715
+  2900        0.001098     1.735e-04      7.7715
+  2950        0.001098     1.641e-04      7.7715
+  3000        0.001098     1.550e-04      7.7715
+  3050        0.001098     1.464e-04      7.7715
+  3100        0.001098     1.382e-04      7.7715
+  3150        0.001098     1.304e-04      7.7715
+  3200        0.001098     1.231e-04      7.7715
+  3250        0.001098     1.161e-04      7.7715
+  3300        0.001098     1.096e-04      7.7715
+  3350        0.001098     1.034e-04      7.7715
+  3400        0.001098     9.759e-05      7.7715
+  3450        0.001098     9.211e-05      7.7715
+  3500        0.001098     8.698e-05      7.7715
+  3550        0.001098     8.216e-05      7.7715
+  3600        0.001098     7.764e-05      7.7715
+  3650        0.001098     7.340e-05      7.7715
+  3700        0.001098     6.945e-05      7.7715
+  3750        0.001098     6.577e-05      7.7715
+  3800        0.001098     6.231e-05      7.7715
+  3850        0.001098     5.908e-05      7.7715
+  3900        0.001098     5.608e-05      7.7715
+  3950        0.001098     4.389e-05      7.7715
+  4000        0.001098     4.312e-05      7.7715
+  4050        0.001098     4.330e-05      7.7715
+  4100        0.001098     4.288e-05      7.7715
+  4150        0.001098     4.247e-05      7.7715
+  4200        0.001098     4.206e-05      7.7715
+  4250        0.001098     4.164e-05      7.7715
+  4300        0.001098     4.124e-05      7.7715
+  4350        0.001098     4.084e-05      7.7715
+  4400        0.001098     4.045e-05      7.7715
+  4450        0.001098     4.006e-05      7.7715
+  4500        0.001098     3.968e-05      7.7715
+  4550        0.001098     3.930e-05      7.7715
+  4600        0.001098     3.892e-05      7.7715
+  4650        0.001098     3.717e-05      7.7715
+  4700        0.001098     3.676e-05      7.7715
+  4750        0.001098     3.636e-05      7.7715
+  4800        0.001098     3.596e-05      7.7715
+  4850        0.001098     3.556e-05      7.7715
+  4900        0.001098     3.517e-05      7.7715
+  4950        0.001098     3.478e-05      7.7715
+  5000        0.001098     3.440e-05      7.7715
+  5050        0.001098     3.401e-05      7.7715
+  5100        0.001098     3.364e-05      7.7715
+  5150        0.001098     3.326e-05      7.7715
+  5200        0.001098     3.289e-05      7.7715
+  5250        0.001098     3.253e-05      7.7715
+  5300        0.001098     3.216e-05      7.7715
+  5350        0.001098     3.180e-05      7.7715
+  5400        0.001098     3.145e-05      7.7715
+  5450        0.001098     3.109e-05      7.7715
+  5500        0.001098     3.074e-05      7.7715
+  5550        0.001098     3.040e-05      7.7715
+  5600        0.001098     3.012e-05      7.7715
+  5650        0.001098     2.978e-05      7.7715
+  5700        0.001098     2.945e-05      7.7715
+  5750        0.001098     2.911e-05      7.7715
+  5800        0.001098     2.878e-05      7.7715
+  5850        0.001098     2.846e-05      7.7715
+  5900        0.001098     2.813e-05      7.7715
+  5950        0.001098     2.781e-05      7.7715
+  6000        0.001098     2.749e-05      7.7715
+  6050        0.001098     2.718e-05      7.7715
+  6100        0.001098     2.687e-05      7.7715
+  6150        0.001098     2.656e-05      7.7715
+  6200        0.001098     2.626e-05      7.7715
+  6250        0.001098     2.595e-05      7.7715
+  6300        0.001098     2.565e-05      7.7715
+  6350        0.001098     2.536e-05      7.7715
+  6400        0.001098     2.507e-05      7.7715
+  6450        0.001098     2.478e-05      7.7715
+  6500        0.001098     2.449e-05      7.7715
+  6550        0.001098     2.420e-05      7.7715
+  6600        0.001098     2.392e-05      7.7715
+  6650        0.001098     2.364e-05      7.7715
+  6700        0.001098     2.337e-05      7.7715
+  6750        0.001098     2.310e-05      7.7715
+  6800        0.001098     2.283e-05      7.7715
+  6850        0.001098     2.256e-05      7.7715
+  6900        0.001098     2.229e-05      7.7715
+  6950        0.001098     2.203e-05      7.7715
+  7000        0.001098     2.177e-05      7.7715
+  7050        0.001098     2.152e-05      7.7715
+  7100        0.001098     2.126e-05      7.7715
+  7150        0.001098     2.101e-05      7.7715
+  7200        0.001098     2.076e-05      7.7715
+  7250        0.001098     2.052e-05      7.7715
+  7300        0.001098     2.028e-05      7.7715
+  7350        0.001098     2.004e-05      7.7715
+  7400        0.001098     1.980e-05      7.7715
+  7450        0.001098     1.956e-05      7.7715
+  7500        0.001098     1.933e-05      7.7715
+  7550        0.001098     1.910e-05      7.7715
+  7600        0.001098     1.887e-05      7.7715
+  7650        0.001098     1.865e-05      7.7715
+  7700        0.001098     1.842e-05      7.7715
+  7750        0.001098     1.820e-05      7.7715
+  7800        0.001098     1.799e-05      7.7715
+  7850        0.001098     1.777e-05      7.7715
+  7900        0.001098     1.756e-05      7.7715
+  7950        0.001098     1.735e-05      7.7715
+  8000        0.001098     1.714e-05      7.7715
+  8050        0.001098     1.693e-05      7.7715
+  8100        0.001098     1.673e-05      7.7715
+  8150        0.001098     1.653e-05      7.7715
+  8200        0.001098     1.633e-05      7.7715
+  8250        0.001098     1.613e-05      7.7715
+  8300        0.001098     1.594e-05      7.7715
+  8350        0.001098     1.574e-05      7.7715
+  8400        0.001098     1.555e-05      7.7715
+  8450        0.001098     1.536e-05      7.7715
+  8500        0.001098     1.518e-05      7.7715
+  8550        0.001098     1.499e-05      7.7715
+  8600        0.001098     1.481e-05      7.7715
+  8650        0.001098     1.463e-05      7.7715
+  8700        0.001098     1.445e-05      7.7715
+  8750        0.001098     1.428e-05      7.7715
+  8800        0.001098     1.410e-05      7.7715
+  8850        0.001098     1.393e-05      7.7715
+  8900        0.001098     1.376e-05      7.7715
+  8950        0.001098     1.359e-05      7.7715
+  9000        0.001098     1.343e-05      7.7715
+  9050        0.001098     1.326e-05      7.7715
+  9100        0.001098     1.310e-05      7.7715
+  9150        0.001098     1.294e-05      7.7715
+  9200        0.001098     1.278e-05      7.7715
+  9250        0.001098     1.262e-05      7.7715
+  9300        0.001098     1.247e-05      7.7715
+  9350        0.001098     1.231e-05      7.7715
+  9400        0.001098     1.216e-05      7.7715
+  9450        0.001098     1.201e-05      7.7715
+  9500        0.001098     1.187e-05      7.7715
+  9550        0.001098     1.172e-05      7.7715
+  9600        0.001098     1.157e-05      7.7715
+  9650        0.001098     1.143e-05      7.7715
+  9700        0.001098     1.129e-05      7.7715
+  9750        0.001098     1.115e-05      7.7715
+  9800        0.001098     1.101e-05      7.7715
+  9850        0.001098     1.088e-05      7.7715
+  9900        0.001098     1.074e-05      7.7715
+  9950        0.001098     1.061e-05      7.7715
+  10000        0.001098     1.048e-05      7.7715
+  10050        0.001098     1.035e-05      7.7715
+  10100        0.001098     1.022e-05      7.7715
+  10150        0.001098     1.009e-05      7.7715
+  10200        0.001098     9.968e-06      7.7715
+  10250        0.001098     9.844e-06      7.7715
+  10300        0.001098     9.721e-06      7.7715
+  10303        0.001098     9.709e-06      7.7715   (converged)
+  saved results to: <repo>\results\additional_checks\irregular_spacing\spacing_nonuniform
+                 Case                  CellsX    CellsY    dxMin_in    dxMax_in    dyMin_in    dyMax_in    Nodes    CandidateBars    BudgetPerMaterial_in3     J_kipin     Z_over_PH    ActiveBars    DisplayedMembers    Iterations     Residual     Converged
+    _______________________________    ______    ______    ________    ________    ________    ________    _____    _____________    _____________________    _________    _________    __________    ________________    __________    __________    _________
+
+    {'Deep beam, square grid'     }      16        4         3.75        3.75        3.75        3.75       85          2196                493.34            0.0010874     7.7293          44               31               716       9.9166e-11      true   
+    {'Deep beam, rectangular grid'}      16        3         3.75        3.75           5           5       68          1411                493.34            0.0010957     7.7619          42               29               450       1.0765e-10      true   
+    {'Deep beam, nonuniform grid' }      16        4            3           5           3         4.5       85          2732                493.34            0.0010982     7.7715          50               31             10303       1.2593e-10      true   
+
+                Case                inactiveFactor    ForceUnit    LengthUnit    SoftenedLayers    BarsWithSoftenedLayerOnly    IneligiblePairs    ZeroAreaEligiblePairs    BarsHiddenInPlot    MaxAbsInactiveForce    SumAbsInactiveForce    InactiveLoadPath    LayerwiseLoadPath    InactiveFractionOfLayerwise    NetBarLoadPath    MaxAbsNetBarForce    ReconstructionError
+    ____________________________    ______________    _________    __________    ______________    _________________________    _______________    _____________________    ________________    ___________________    ___________________    ________________    _________________    ___________________________    ______________    _________________    ___________________
+
+    {'W1, inactiveFactor 1e-06'}        1e-06          {'kN' }       {'mm'}            2                       2                        0                   1127                  630               4.2235e-295            8.3565e-295          3.7371e-292          4.4762e+05                8.3489e-298              4.4762e+05           103.02              3.8832e-13     
+    {'W1, inactiveFactor 1e-03'}        0.001          {'kN' }       {'mm'}            0                       0                        0                   1749                    0                         0                      0                    0          4.4571e+05                          0              4.4571e+05           103.02               3.508e-13     
+    {'Ex1_deepbeam_full_depth' }        1e-06          {'kip'}       {'in'}            0                       0                        0                   4348                    0                         0                      0                    0              115.94                          0                  115.94                1              2.8481e-11     
+    {'Ex2_deepbeam_tie_23H'    }        1e-06          {'kip'}       {'in'}            0                       0                      377                   1267                    0                         0                      0                    0              118.13                          0                  118.13                1              7.3319e-12     
+    {'Ex3_deepbeam_tie_half_H' }        1e-06          {'kip'}       {'in'}            0                       0                     1426                   2926                    0                         0                      0                    0              117.77                          0                  117.77                1              2.2021e-11     
+    {'Ex4_deepbeam_tie_0_90'   }        1e-06          {'kip'}       {'in'}            0                       0                     2048                   2290                    0                         0                      0                    0                 129                          0                     129                1              2.5719e-11     
+    {'Ex5_deepbeam_tie_0_45_90'}        1e-06          {'kip'}       {'in'}            0                       0                     1920                   2418                   12                         0                      0                    0              118.13                          0                  118.13                1              2.5593e-11     
+    {'deepbeam_one_hole'       }        1e-06          {'kN' }       {'mm'}            0                       0                      272                    272                  240                         0                      0                    0          2.1333e+07                          0              2.1333e+07           1414.2              1.1978e-14     
+    {'rc_beam_four_holes'      }        1e-06          {'kN' }       {'mm'}            0                       0                      828                   1230                    0                         0                      0                    0           3.432e+06                          0               3.432e+06              250              1.8872e-13     
+    {'Zhang2018_Fig8c'         }        1e-06          {'kN' }       {'m' }            0                       0                        0                  39125                   76                         0                      0                    0              4026.2                          0                  4026.2            43.01              2.2484e-13     
+    {'Zhang2018_Fig8d'         }        1e-06          {'kN' }       {'m' }            0                       0                        0                  39141                   19                         0                      0                    0              3954.3                          0                  3954.3           59.525              9.9673e-14     
+
+                Case                CandidateBars    ActiveBars    BarsWithTieArea    BarsWithStrutArea    BarsWithBoth    ShownBeforeMerging    DisplayedAfterMerging    DisplayedTies    DisplayedStruts    MergedWithoutAreaThreshold
+    ____________________________    _____________    __________    _______________    _________________    ____________    __________________    _____________________    _____________    _______________    __________________________
+
+    {'Zhang2018_Fig7c'         }        19632           103              62                   41                0                  63                     48                   27                21                       78            
+    {'Zhang2018_Fig8c'         }        19632           139              80                   59                0                  63                     48                   27                21                      103            
+    {'Zhang2018_Fig8d'         }        19632           123              72                   51                0                 104                     70                   40                30                       83            
+    {'Ex1_deepbeam_full_depth' }         2196            44              26                   18                0                  44                     31                   15                16                       31            
+    {'Ex2_deepbeam_tie_23H'    }          835            26              16                   10                0                  26                     15                    7                 8                       15            
+    {'Ex3_deepbeam_tie_half_H' }         2196            40              24                   16                0                  40                     27                   13                14                       27            
+    {'Ex4_deepbeam_tie_0_90'   }         2196            54              28                   26                0                  54                     33                   15                18                       33            
+    {'Ex5_deepbeam_tie_0_45_90'}         2196            54              32                   22                0                  42                     23                   11                12                       33            
+    {'deepbeam_one_hole'       }          401           258              51                  207                0                  18                      7                    2                 5                      258            
+    {'rc_beam_four_holes'      }         1057            56              26                   30                0                  56                     23                    9                14                       23            
+    {'deepbeam_two_holes'      }          891            33              12                   21                0                  33                     17                    6                11                       17            
+
+                Case                   Units       AreaAtFullWidth    AddedWidth_pt    Exponent    TieForcePerArea_min    TieForcePerArea_max    StrutForcePerArea_min    StrutForcePerArea_max
+    ____________________________    ___________    _______________    _____________    ________    ___________________    ___________________    _____________________    _____________________
+
+    {'Zhang2018_Fig7c'         }    {'kN, m'  }       0.0014353             5              1               32565                  32578                   17406                    17411       
+    {'Zhang2018_Fig8c'         }    {'kN, m'  }       0.0014219             5              1               32565                  32577                   17407                    17411       
+    {'Zhang2018_Fig8d'         }    {'kN, m'  }       0.0018483             5              1               38022                  38046                   14680                    14689       
+    {'Ex1_deepbeam_full_depth' }    {'kip, in'}          9.7749             8            0.5              0.1023                 0.1023                 0.13271                  0.13271       
+    {'Ex2_deepbeam_tie_23H'    }    {'kip, in'}          9.7749             8            0.5             0.27084                0.27084                 0.34963                  0.34963       
+    {'Ex3_deepbeam_tie_half_H' }    {'kip, in'}          9.7749             8            0.5             0.10416                0.10416                 0.13456                  0.13456       
+    {'Ex4_deepbeam_tie_0_90'   }    {'kip, in'}          9.7749             8            0.5             0.11554                0.11554                 0.14594                  0.14594       
+    {'Ex5_deepbeam_tie_0_45_90'}    {'kip, in'}          9.7749             8            0.5             0.10452                0.10452                 0.13492                  0.13492       
+    {'deepbeam_one_hole'       }    {'kN, mm' }          780.92             5              1              0.8537                 0.8537                  1.8781                   1.8781       
+    {'rc_beam_four_holes'      }    {'kN, mm' }            2359             5              1             0.10598                0.10598                 0.13081                  0.13081       
+    {'deepbeam_two_holes'      }    {'kN, mm' }          1843.5             5              1            0.024505               0.024505                0.081684                 0.081684       
+
+              Topic                            Case                                                   Check                                        Value                Limit                Status   
+    __________________________    _______________________________    _______________________________________________________________________    ___________    _______________________    ____________
+
+    {'Archive comparison'    }    {'eleven cases'               }    {'Largest relative J difference from v1.0.0'                          }              0    {'<= 1e-6'            }    {'passed'  }
+    {'Archive comparison'    }    {'eight cases with Z'         }    {'Largest relative Z difference from v1.0.0'                          }              0    {'<= 1e-6'            }    {'passed'  }
+    {'Archive comparison'    }    {'eleven cases'               }    {'Largest relative volume difference from v1.0.0'                     }              0    {'<= 1e-6'            }    {'passed'  }
+    {'Archive comparison'    }    {'eleven cases'               }    {'Iteration, active and displayed counts equal v1.0.0'                }              1    {'= 1'                }    {'passed'  }
+    {'Archive comparison'    }    {'eleven cases'               }    {'Cases converged and in equilibrium'                                 }             11    {'= 11'               }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Restriction excludes some candidate bars'                           }           1426    {'> 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Design has active ties'                                             }             24    {'> 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Active ties violating the restriction'                              }              0    {'= 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Largest forbidden tie-area entry'                                   }              0    {'= 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Solver mask differs from reconstruction'                            }              0    {'= 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Strut material restricted on some bar'                              }              0    {'= 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Z/(PH) relative to release baseline'                                }              0    {'<= 1e-6'            }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Z/(PH) recomputed from forces, abs. diff.'                          }              0    {'<= 1e-10'           }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Final area change / stopping tolerance'                             }        0.77987    {'< 1, converged'     }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Equilibrium residual, forces reassembled'                           }     5.8072e-11    {'<= 1e-8'            }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Largest relative volume-budget excess'                              }     1.1522e-16    {'<= 1e-8'            }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Restriction excludes some candidate bars'                           }           2048    {'> 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Design has active ties'                                             }             28    {'> 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Active ties violating the restriction'                              }              0    {'= 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Largest forbidden tie-area entry'                                   }              0    {'= 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Solver mask differs from reconstruction'                            }              0    {'= 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Strut material restricted on some bar'                              }              0    {'= 0'                }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Z/(PH) relative to release baseline'                                }     4.1311e-16    {'<= 1e-6'            }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Z/(PH) recomputed from forces, abs. diff.'                          }              0    {'<= 1e-10'           }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Final area change / stopping tolerance'                             }        0.69833    {'< 1, converged'     }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Equilibrium residual, forces reassembled'                           }     1.5263e-10    {'<= 1e-8'            }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Largest relative volume-budget excess'                              }              0    {'<= 1e-8'            }    {'passed'  }
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Nearest forbidden tie end above the band (in)'                      }           3.75    {00 char             }    {'recorded'}
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Nearest forbidden bar angle from 0/90 (deg)'                        }         3.5763    {00 char             }    {'recorded'}
+    {'Tie restrictions'      }    {'Ex3_deepbeam_tie_half_H'    }    {'Active ties checked'                                                }             24    {00 char             }    {'recorded'}
+    {'Tie restrictions'      }    {'Ex4_deepbeam_tie_0_90'      }    {'Active ties checked'                                                }             28    {00 char             }    {'recorded'}
+    {'W1 inactiveFactor'     }    {'W1'                         }    {'Inputs differing besides inactiveFactor, label, folder'             }              0    {'= 0'                }    {'passed'  }
+    {'W1 inactiveFactor'     }    {'W1'                         }    {'Budgets and candidate bars identical'                               }              1    {'= 1'                }    {'passed'  }
+    {'W1 inactiveFactor'     }    {'W1, inactiveFactor 1e-06'   }    {'Converged'                                                          }              1    {'= 1'                }    {'passed'  }
+    {'W1 inactiveFactor'     }    {'W1, inactiveFactor 1e-06'   }    {'Equilibrium residual'                                               }     5.6965e-13    {'<= 1e-8'            }    {'passed'  }
+    {'W1 inactiveFactor'     }    {'W1, inactiveFactor 1e-06'   }    {'Largest relative volume-budget excess'                              }              0    {'<= 1e-8'            }    {'passed'  }
+    {'W1 inactiveFactor'     }    {'W1, inactiveFactor 1e-06'   }    {'Disconnected nodes in the drawn layout'                             }              0    {'= 0'                }    {'passed'  }
+    {'W1 inactiveFactor'     }    {'W1, inactiveFactor 1e-03'   }    {'Converged'                                                          }              1    {'= 1'                }    {'passed'  }
+    {'W1 inactiveFactor'     }    {'W1, inactiveFactor 1e-03'   }    {'Equilibrium residual'                                               }     7.5973e-13    {'<= 1e-8'            }    {'passed'  }
+    {'W1 inactiveFactor'     }    {'W1, inactiveFactor 1e-03'   }    {'Largest relative volume-budget excess'                              }              0    {'<= 1e-8'            }    {'passed'  }
+    {'W1 inactiveFactor'     }    {'W1, inactiveFactor 1e-03'   }    {'Disconnected nodes in the drawn layout'                             }              0    {'= 0'                }    {'passed'  }
+    {'W1 inactiveFactor'     }    {'W1'                         }    {'J difference, (default - calibrated)/calibrated'                    }      0.0057434    {00 char             }    {'recorded'}
+    {'W1 inactiveFactor'     }    {'W1'                         }    {'Displayed members only in default'                                  }              7    {00 char             }    {'recorded'}
+    {'W1 inactiveFactor'     }    {'W1'                         }    {'Displayed members only in calibrated'                               }              7    {00 char             }    {'recorded'}
+    {'W1 inactiveFactor'     }    {'W1'                         }    {'Displayed members in both'                                          }             10    {00 char             }    {'recorded'}
+    {'Grid spacing'          }    {'Deep beam, square grid'     }    {'Invalid candidate bars (length, duplicate, through a node, outside)'}              0    {'= 0'                }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, square grid'     }    {'Largest support/load snapping distance (in)'                        }              0    {'= 0'                }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, square grid'     }    {'Converged'                                                          }              1    {'= 1'                }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, square grid'     }    {'Equilibrium residual'                                               }     9.9166e-11    {'<= 1e-8'            }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, square grid'     }    {'Largest relative volume-budget excess'                              }              0    {'<= 1e-8'            }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, square grid'     }    {'Disconnected nodes in the drawn layout'                             }              0    {'= 0'                }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, rectangular grid'}    {'Invalid candidate bars (length, duplicate, through a node, outside)'}              0    {'= 0'                }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, rectangular grid'}    {'Largest support/load snapping distance (in)'                        }              0    {'= 0'                }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, rectangular grid'}    {'Converged'                                                          }              1    {'= 1'                }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, rectangular grid'}    {'Equilibrium residual'                                               }     1.0765e-10    {'<= 1e-8'            }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, rectangular grid'}    {'Largest relative volume-budget excess'                              }     1.1522e-16    {'<= 1e-8'            }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, rectangular grid'}    {'Disconnected nodes in the drawn layout'                             }              0    {'= 0'                }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, nonuniform grid' }    {'Invalid candidate bars (length, duplicate, through a node, outside)'}              0    {'= 0'                }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, nonuniform grid' }    {'Largest support/load snapping distance (in)'                        }              0    {'= 0'                }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, nonuniform grid' }    {'Converged'                                                          }              1    {'= 1'                }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, nonuniform grid' }    {'Equilibrium residual'                                               }     1.2593e-10    {'<= 1e-8'            }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, nonuniform grid' }    {'Largest relative volume-budget excess'                              }     1.1522e-16    {'<= 1e-8'            }    {'passed'  }
+    {'Grid spacing'          }    {'Deep beam, nonuniform grid' }    {'Disconnected nodes in the drawn layout'                             }              0    {'= 0'                }    {'passed'  }
+    {'Grid spacing'          }    {'square grid'                }    {'J relative to archived Ex1 (same grid, symmetry averaging off here)'}      2.582e-12    {00 char             }    {'recorded'}
+    {'Softened-branch forces'}    {'W1, inactiveFactor 1e-06'   }    {'Layer forces reproduce S.Fe, relative to max |Fe|'                  }     3.8832e-13    {'<= 1e-9'            }    {'passed'  }
+    {'Softened-branch forces'}    {'W1, inactiveFactor 1e-06'   }    {'Largest softened-layer force (force unit of the case)'              }    4.2235e-295    {00 char             }    {'recorded'}
+    {'Softened-branch forces'}    {'W1, inactiveFactor 1e-06'   }    {'Softened share of the layerwise load path'                          }    8.3489e-298    {00 char             }    {'recorded'}
+    {'Softened-branch forces'}    {'W1, inactiveFactor 1e-03'   }    {'Layer forces reproduce S.Fe, relative to max |Fe|'                  }      3.508e-13    {'<= 1e-9'            }    {'passed'  }
+    {'Softened-branch forces'}    {'W1, inactiveFactor 1e-03'   }    {'Largest softened-layer force (force unit of the case)'              }              0    {00 char             }    {'recorded'}
+    {'Softened-branch forces'}    {'W1, inactiveFactor 1e-03'   }    {'Softened share of the layerwise load path'                          }              0    {00 char             }    {'recorded'}
+    {'Softened-branch forces'}    {'Ex1_deepbeam_full_depth'    }    {'Layer forces reproduce S.Fe, relative to max |Fe|'                  }     2.8481e-11    {'<= 1e-9'            }    {'passed'  }
+    {'Softened-branch forces'}    {'Ex2_deepbeam_tie_23H'       }    {'Layer forces reproduce S.Fe, relative to max |Fe|'                  }     7.3319e-12    {'<= 1e-9'            }    {'passed'  }
+    {'Softened-branch forces'}    {'Ex3_deepbeam_tie_half_H'    }    {'Layer forces reproduce S.Fe, relative to max |Fe|'                  }     2.2021e-11    {'<= 1e-9'            }    {'passed'  }
+    {'Softened-branch forces'}    {'Ex3_deepbeam_tie_half_H'    }    {'Largest softened-layer force (force unit of the case)'              }              0    {00 char             }    {'recorded'}
+    {'Softened-branch forces'}    {'Ex3_deepbeam_tie_half_H'    }    {'Softened share of the layerwise load path'                          }              0    {00 char             }    {'recorded'}
+    {'Softened-branch forces'}    {'Ex4_deepbeam_tie_0_90'      }    {'Layer forces reproduce S.Fe, relative to max |Fe|'                  }     2.5719e-11    {'<= 1e-9'            }    {'passed'  }
+    {'Softened-branch forces'}    {'Ex4_deepbeam_tie_0_90'      }    {'Largest softened-layer force (force unit of the case)'              }              0    {00 char             }    {'recorded'}
+    {'Softened-branch forces'}    {'Ex4_deepbeam_tie_0_90'      }    {'Softened share of the layerwise load path'                          }              0    {00 char             }    {'recorded'}
+    {'Softened-branch forces'}    {'Ex5_deepbeam_tie_0_45_90'   }    {'Layer forces reproduce S.Fe, relative to max |Fe|'                  }     2.5593e-11    {'<= 1e-9'            }    {'passed'  }
+    {'Softened-branch forces'}    {'deepbeam_one_hole'          }    {'Layer forces reproduce S.Fe, relative to max |Fe|'                  }     1.1978e-14    {'<= 1e-9'            }    {'passed'  }
+    {'Softened-branch forces'}    {'rc_beam_four_holes'         }    {'Layer forces reproduce S.Fe, relative to max |Fe|'                  }     1.8872e-13    {'<= 1e-9'            }    {'passed'  }
+    {'Softened-branch forces'}    {'Zhang2018_Fig8c'            }    {'Layer forces reproduce S.Fe, relative to max |Fe|'                  }     2.2484e-13    {'<= 1e-9'            }    {'passed'  }
+    {'Softened-branch forces'}    {'Zhang2018_Fig8d'            }    {'Layer forces reproduce S.Fe, relative to max |Fe|'                  }     9.9673e-14    {'<= 1e-9'            }    {'passed'  }
+    {'Residuals'             }    {'Zhang2018_Fig8d'            }    {'Largest final residual of the eleven cases'                         }       6.98e-10    {'< 1e-8'             }    {'passed'  }
+    {'Residuals'             }    {'eleven cases'               }    {'Final residual minus last Newton residual'                          }              0    {'= 0 (same quantity)'}    {'passed'  }
+    {'Member counts'         }    {'Zhang2018_Fig7c'            }    {'Active geometric bars'                                              }            103    {00 char             }    {'recorded'}
+    {'Member counts'         }    {'Zhang2018_Fig7c'            }    {'Shown bars before merging'                                          }             63    {00 char             }    {'recorded'}
+    {'Member counts'         }    {'Zhang2018_Fig7c'            }    {'Displayed members after merging'                                    }             48    {00 char             }    {'recorded'}
+    {'Member counts'         }    {'Zhang2018_Fig8c'            }    {'Active geometric bars'                                              }            139    {00 char             }    {'recorded'}
+    {'Member counts'         }    {'Zhang2018_Fig8c'            }    {'Shown bars before merging'                                          }             63    {00 char             }    {'recorded'}
+    {'Member counts'         }    {'Zhang2018_Fig8c'            }    {'Displayed members after merging'                                    }             48    {00 char             }    {'recorded'}
+    {'Member counts'         }    {'Zhang2018_Fig8d'            }    {'Active geometric bars'                                              }            123    {00 char             }    {'recorded'}
+    {'Member counts'         }    {'Zhang2018_Fig8d'            }    {'Shown bars before merging'                                          }            104    {00 char             }    {'recorded'}
+    {'Member counts'         }    {'Zhang2018_Fig8d'            }    {'Displayed members after merging'                                    }             70    {00 char             }    {'recorded'}
+    {'Width legend'          }    {'five deep beams'            }    {'Spread of the common area scale'                                    }              0    {'= 0'                }    {'passed'  }
+    {'Width legend'          }    {'W1 pair'                    }    {'Spread of the common area scale'                                    }              0    {'= 0'                }    {'passed'  }
+
+ADDITIONAL CHECKS: 70 passed, 0 failed, 26 recorded values
+== run_additional_checks exit code 0

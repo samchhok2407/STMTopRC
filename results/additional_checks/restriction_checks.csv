@@ -1,0 +1,23 @@
+Case,Check,Value,Limit,Pass
+Ex3_deepbeam_tie_half_H,"Restriction excludes some candidate bars",1426,"> 0",1
+Ex3_deepbeam_tie_half_H,"Design has active ties",24,"> 0",1
+Ex3_deepbeam_tie_half_H,"Active ties violating the restriction",0,"= 0",1
+Ex3_deepbeam_tie_half_H,"Largest forbidden tie-area entry",0,"= 0",1
+Ex3_deepbeam_tie_half_H,"Solver mask differs from reconstruction",0,"= 0",1
+Ex3_deepbeam_tie_half_H,"Strut material restricted on some bar",0,"= 0",1
+Ex3_deepbeam_tie_half_H,"Z/(PH) relative to release baseline",0,"<= 1e-6",1
+Ex3_deepbeam_tie_half_H,"Z/(PH) recomputed from forces, abs. diff.",0,"<= 1e-10",1
+Ex3_deepbeam_tie_half_H,"Final area change / stopping tolerance",0.779870955568099,"< 1, converged",1
+Ex3_deepbeam_tie_half_H,"Equilibrium residual, forces reassembled",5.80722189280886e-11,"<= 1e-8",1
+Ex3_deepbeam_tie_half_H,"Largest relative volume-budget excess",1.15222036185503e-16,"<= 1e-8",1
+Ex4_deepbeam_tie_0_90,"Restriction excludes some candidate bars",2048,"> 0",1
+Ex4_deepbeam_tie_0_90,"Design has active ties",28,"> 0",1
+Ex4_deepbeam_tie_0_90,"Active ties violating the restriction",0,"= 0",1
+Ex4_deepbeam_tie_0_90,"Largest forbidden tie-area entry",0,"= 0",1
+Ex4_deepbeam_tie_0_90,"Solver mask differs from reconstruction",0,"= 0",1
+Ex4_deepbeam_tie_0_90,"Strut material restricted on some bar",0,"= 0",1
+Ex4_deepbeam_tie_0_90,"Z/(PH) relative to release baseline",4.1310624172212e-16,"<= 1e-6",1
+Ex4_deepbeam_tie_0_90,"Z/(PH) recomputed from forces, abs. diff.",0,"<= 1e-10",1
+Ex4_deepbeam_tie_0_90,"Final area change / stopping tolerance",0.698330717186373,"< 1, converged",1
+Ex4_deepbeam_tie_0_90,"Equilibrium residual, forces reassembled",1.52629349628032e-10,"<= 1e-8",1
+Ex4_deepbeam_tie_0_90,"Largest relative volume-budget excess",0,"<= 1e-8",1
